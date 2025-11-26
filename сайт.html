@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЧИПС ГОДА 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#020617', // Очень темный синий
+                            base: '#0f172a',
+                            light: '#1e293b',
+                            accent: '#06b6d4', // Неоновый циан
+                            glow: '#3b82f6',   // Электрик блю
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Orbitron', 'sans-serif'],
+                    },
+                    keyframes: {
+                        glitch: {
+                            '0%': { transform: 'translate(0)' },
+                            '20%': { transform: 'translate(-2px, 2px)' },
+                            '40%': { transform: 'translate(-2px, -2px)' },
+                            '60%': { transform: 'translate(2px, 2px)' },
+                            '80%': { transform: 'translate(2px, -2px)' },
+                            '100%': { transform: 'translate(0)' },
+                        },
+                        neonPulse: {
+                            '0%, 100%': { opacity: 0.8, 'text-shadow': '0 0 5px #06b6d4, 0 0 10px #06b6d4, 0 0 20px #06b6d4' },
+                            '50%': { opacity: 1, 'text-shadow': '0 0 10px #06b6d4, 0 0 30px #06b6d4, 0 0 50px #06b6d4' },
+                        }
+                    },
+                    animation: {
+                        glitch: 'glitch 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite',
+                        neonPulse: 'neonPulse 3s ease-in-out infinite alternate',
+                    },
+                    boxShadow: {
+                        'neon-sm': '0 0 5px rgba(6, 182, 212, 0.5)',
+                        'neon-md': '0 0 15px rgba(6, 182, 212, 0.7)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #020617; /* brand-dark */
+            color: #f1f5f9; /* gray-100 */
+        }
+        /* Custom class to apply the glitch animation */
+        .glitch-text {
+            animation: glitch 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+            text-shadow: 2px 2px #0f172a, -2px -2px #3b82f6;
+        }
+        /* Stop animation on hover for better readability */
+        .glitch-text:hover {
+            animation: none;
+            text-shadow: none;
+        }
+        .shadow-neon-sm {
+            text-shadow: 0 0 5px rgba(6, 182, 212, 0.5);
+        }
+        .shadow-neon-md {
+            text-shadow: 0 0 15px rgba(6, 182, 212, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-brand-dark min-h-screen">
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-dark/95 backdrop-blur-md z-40 transform translate-x-full transition-transform duration-500 ease-in-out lg:hidden">
+        <div class="p-6 flex justify-end">
+            <button id="close-menu" class="text-white text-3xl hover:text-brand-accent transition">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col items-center justify-center space-y-8 text-2xl font-heading font-bold h-full -mt-20">
+            <a href="#hero" class="text-white hover:text-brand-accent transition mobile-link">Главная</a>
+            <a href="#about-section" class="text-white hover:text-brand-accent transition mobile-link">О нас</a>
+            <!-- ДОБАВЛЕНА: Ссылка на статистику голосов в мобильном меню -->
+            <a href="https://drive.google.com/drive/folders/1o99_UWbeAmgPnhiJTwQ3FxnEukMpT04C?usp=sharing" target="_blank" class="text-white hover:text-brand-accent transition mobile-link">Статистика голосов</a>
+            <a href="#nominations-section" class="text-white hover:text-brand-accent transition mobile-link">Победители</a>
+            <!-- Удалена кнопка "Контакты" -->
+        </nav>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-30 bg-brand-dark/90 backdrop-blur-sm shadow-md">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#hero" class="text-3xl font-heading font-black text-white tracking-wider hover:text-brand-accent transition duration-300">
+                    ЧИПС<span class="text-brand-accent shadow-neon-sm">.</span>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex space-x-8 font-heading text-lg font-semibold">
+                    <a href="#hero" class="text-white hover:text-brand-accent hover:shadow-neon-sm transition duration-300 py-2">Главная</a>
+                    <a href="#about-section" class="text-white hover:text-brand-accent hover:shadow-neon-sm transition duration-300 py-2">О нас</a>
+                    <!-- ДОБАВЛЕНА: Ссылка на статистику голосов -->
+                    <a href="https://drive.google.com/drive/folders/1o99_UWbeAmgPnhiJTwQ3FxnEukMpT04C?usp=sharing" target="_blank" class="text-white hover:text-brand-accent hover:shadow-neon-sm transition duration-300 py-2">Статистика голосов</a>
+                    <a href="#nominations-section" class="text-white hover:text-brand-accent hover:shadow-neon-sm transition duration-300 py-2">Победители</a>
+                    <!-- Удалена кнопка "Контакты" -->
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button id="open-menu" class="lg:hidden text-white text-2xl hover:text-brand-accent transition">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- СЕКЦИЯ ГЕРОЯ (HERO) -->
+        <section id="hero" class="relative overflow-hidden pt-32 pb-24 md:pt-40 md:pb-32 min-h-[70vh] flex items-center justify-center">
+            <!-- Фоновая сетка и неон-эффект -->
+            <div class="absolute inset-0 z-0 opacity-20" style="background-image: linear-gradient(to right, #1e293b 1px, transparent 1px), linear-gradient(to bottom, #1e293b 1px, transparent 1px); background-size: 50px 50px;"></div>
+            <div class="absolute w-48 h-48 bg-brand-glow/30 rounded-full blur-3xl top-10 left-10 animate-pulse"></div>
+            <div class="absolute w-64 h-64 bg-brand-accent/30 rounded-full blur-3xl bottom-10 right-10 animate-pulse delay-500"></div>
+
+            <div class="relative z-10 text-center max-w-4xl mx-auto px-4">
+                <!-- Заголовок -->
+                <h1 class="text-6xl md:text-8xl font-heading font-black text-white leading-tight mb-6">
+                    <span class="glitch-text inline-block">ЧИПС</span>
+                    <span class="text-brand-glow"> ГОДА</span> 2025
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-10">
+                    Главное событие года в комьюнити Crun4ch.
+                    <br>Влияние, креатив и самый жирный чипс.
+                </p>
+                <a href="#nominations-section" class="inline-block px-8 py-3 bg-brand-accent text-brand-dark font-bold uppercase rounded-full tracking-wider transition duration-300 transform hover:scale-105 shadow-neon-md hover:shadow-brand-glow/80">
+                    Смотреть победителей
+                </a>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ О НАС -->
+        <section id="about-section" class="py-16 md:py-24 bg-brand-light/50">
+            <div class="container mx-auto px-4 max-w-7xl">
+                
+                <!-- Блок 1: Что такое ЧИПС? (текстовое описание) -->
+                <div class="mb-16">
+                    <h2 class="text-4xl md:text-5xl font-extrabold font-heading text-white mb-6">
+                        Что такое <span class="text-brand-accent shadow-neon-sm">ЧИПС</span>?
+                    </h2>
+                    <p class="text-gray-300 text-lg mb-6">
+                        ЧИПС ГОДА — это ежегодная премия, отмечающая самых выдающихся, влиятельных и безумных участников нашего сообщества. От величайших коллабораций и треков до самых эпичных фейлов и рейжей, мы подводим итоги года в уникальном стиле.
+                    </p>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <i class="fas fa-chart-line text-brand-glow mt-1 mr-3"></i>
+                            <span>Анализ Влияния: Оценка вклада в развитие сообщества.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-flask text-brand-glow mt-1 mr-3"></i>
+                            <span>Креативный Подход: Номинации, которые выходят за рамки обычного.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-trophy text-brand-glow mt-1 mr-3"></i>
+                            <span>Прозрачность: Выбор, основанный на мнении сообщества.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Блок 2: Создатели премии -->
+                <h2 class="text-4xl md:text-5xl font-extrabold font-heading text-white text-center mb-12 mt-16 uppercase tracking-wider">
+                    Создатели <span class="text-brand-accent shadow-neon-sm">премии</span>
+                </h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                    
+                    <!-- Card 1: abastv -->
+                    <div class="flex flex-col items-center bg-brand-base p-6 rounded-xl shadow-neon-md transition duration-300 hover:shadow-brand-accent/70 hover:scale-[1.03]">
+                        <!-- Изображение является ссылкой на соцсеть -->
+                        <a href="https://t.me/abastvw" target="_blank" class="block w-32 h-32 rounded-full overflow-hidden mb-4 border-4 border-brand-accent/50 hover:border-brand-glow transition-all group">
+                            <img 
+                                src="https://iili.io/fqZuc3g.png" 
+                                alt="Фотография abastv" 
+                                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                                onerror="this.onerror=null; this.src='https://placehold.co/128x128/1e293b/06b6d4?text=abastv'" 
+                            />
+                        </a>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2">abastv</h3>
+                        <a href="https://t.me/abastvw" target="_blank" class="text-brand-accent hover:text-white transition-colors flex items-center space-x-2">
+                            <i class="fab fa-telegram-plane text-xl"></i>
+                            <span>Telegram</span>
+                        </a>
+                    </div>
+
+                    <!-- Card 2: mara1qq - ОБНОВЛЕНА ССЫЛКА НА ФОТО -->
+                    <div class="flex flex-col items-center bg-brand-base p-6 rounded-xl shadow-neon-md transition duration-300 hover:shadow-brand-accent/70 hover:scale-[1.03]">
+                        <a href="https://www.youtube.com/@narezk1crun4ch" target="_blank" class="block w-32 h-32 rounded-full overflow-hidden mb-4 border-4 border-brand-accent/50 hover:border-brand-glow transition-all group">
+                            <img 
+                                src="https://i.pixsafe.online/album?album=Oixqe&file=мара.png" 
+                                alt="Фотография mara1qq" 
+                                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                                onerror="this.onerror=null; this.src='https://placehold.co/128x128/1e293b/06b6d4?text=mara1qq'" 
+                            />
+                        </a>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2">mara1qq</h3>
+                        <a href="https://www.youtube.com/@narezk1crun4ch" target="_blank" class="text-brand-accent hover:text-white transition-colors flex items-center space-x-2">
+                            <i class="fab fa-youtube text-xl"></i>
+                            <span>YouTube</span>
+                        </a>
+                    </div>
+
+                    <!-- Card 3: RAVAY3 -->
+                    <div class="flex flex-col items-center bg-brand-base p-6 rounded-xl shadow-neon-md transition duration-300 hover:shadow-brand-accent/70 hover:scale-[1.03]">
+                        <a href="https://t.me/ravayhome" target="_blank" class="block w-32 h-32 rounded-full overflow-hidden mb-4 border-4 border-brand-accent/50 hover:border-brand-glow transition-all group">
+                            <img 
+                                src="https://i.pixsafe.online/album?album=LsJxF&file=равей.png" 
+                                alt="Фотография RAVAY3" 
+                                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                                onerror="this.onerror=null; this.src='https://placehold.co/128x128/1e293b/06b6d4?text=RAVAY3'" 
+                            />
+                        </a>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2">RAVAY3</h3>
+                        <a href="https://t.me/ravayhome" target="_blank" class="text-brand-accent hover:text-white transition-colors flex items-center space-x-2">
+                            <i class="fab fa-telegram-plane text-xl"></i>
+                            <span>Telegram</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ ПОБЕДИТЕЛИ 2025 -->
+        <section id="nominations-section" class="py-16 md:py-24 bg-brand-base">
+            <div class="container mx-auto px-4 max-w-7xl">
+                <h2 class="text-4xl md:text-5xl font-extrabold font-heading text-white text-center mb-12 uppercase tracking-wider">
+                    Победители <span class="text-brand-accent shadow-neon-sm">2025</span>
+                </h2>
+                <p class="text-center text-gray-300 mb-16 max-w-3xl mx-auto text-lg">
+                    Вот они — те, кто оставил самый яркий след в истории ЧИПС в этом году. Поздравляем победителей!
+                </p>
+
+                <!-- Сетка с карточками победителей -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- 1. Чипс года - ДОБАВЛЕНА ССЫЛКА -->
+                    <div class="p-6 bg-brand-light border border-brand-accent/50 rounded-xl shadow-lg hover:shadow-brand-accent/50 transition duration-300 transform hover:scale-[1.02] relative overflow-hidden text-center">
+                        <div class="absolute inset-0 bg-brand-accent opacity-10 blur-xl"></div>
+                        <div class="flex justify-center mb-4 relative z-10">
+                            <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-brand-accent/50">
+                                <img 
+                                    src="https://i.pixsafe.online/album?album=LYZhE&file=кранч.png" 
+                                    alt="Победитель Чипс года" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/96x96/1e293b/06b6d4?text=Crun4ch'" 
+                                />
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold uppercase text-brand-accent mb-2 tracking-widest relative z-10">Главная номинация</p>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2 relative z-10">Чипс года</h3>
+                        <p class="text-3xl font-extrabold text-brand-glow relative z-10 mt-4 break-words">
+                            <a href="https://www.twitch.tv/crun4chthebest" target="_blank" class="hover:underline hover:text-white transition duration-200">Crun4ch</a>
+                        </p>
+                    </div>
+
+                    <!-- 2. Пара года - БЕЗ ССЫЛКИ -->
+                    <div class="p-6 bg-brand-light border border-white/20 rounded-xl shadow-md hover:shadow-white/20 transition duration-300 text-center">
+                        <div class="flex justify-center mb-4">
+                            <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white/20">
+                                <img 
+                                    src="https://i.pixsafe.online/album?album=UyfbW&file=photo_2025-03-31_14-23-42.jpg" 
+                                    alt="Победитель Пара года" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/96x96/1e293b/06b6d4?text=Пара'" 
+                                />
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold uppercase text-gray-400 mb-2 tracking-widest">Номинация года</p>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2">Пара года</h3>
+                        <p class="text-xl text-gray-200 mt-4 break-words">Crun4ch и gafatman_</p>
+                    </div>
+
+                    <!-- 3. Прорыв года - ДОБАВЛЕНА ССЫЛКА -->
+                    <div class="p-6 bg-brand-light border border-white/20 rounded-xl shadow-md hover:shadow-white/20 transition duration-300 text-center">
+                        <div class="flex justify-center mb-4">
+                            <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white/20">
+                                <img 
+                                    src="https://i.pixsafe.online/album?album=LsJxF&file=равей.png" 
+                                    alt="Победитель Прорыв года" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/96x96/1e293b/06b6d4?text=RAVAY3'" 
+                                />
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold uppercase text-gray-400 mb-2 tracking-widest">Номинация года</p>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2">Прорыв года</h3>
+                        <p class="text-xl text-gray-200 mt-4 break-words">
+                            <a href="https://www.twitch.tv/ravay3" target="_blank" class="hover:underline hover:text-brand-accent transition duration-200">RAVAY3</a>
+                        </p>
+                    </div>
+                    
+                    <!-- 4. Лучший эдитор года - ДОБАВЛЕНА ССЫЛКА -->
+                    <div class="p-6 bg-brand-light border border-white/20 rounded-xl shadow-md hover:shadow-white/20 transition duration-300 text-center">
+                        <div class="flex justify-center mb-4">
+                            <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white/20">
+                                <img 
+                                    src="https://i.pixsafe.online/album?album=emKcH&file=фантоми.png" 
+                                    alt="Победитель Лучший эдитор года" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/96x96/1e293b/06b6d4?text=phantomi3'" 
+                                />
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold uppercase text-gray-400 mb-2 tracking-widest">Творчество</p>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2">Лучший эдитор года</h3>
+                        <p class="text-xl text-gray-200 mt-4 break-words">
+                            <a href="https://www.tiktok.com/@alex.phantomii4?_r=1&_t=ZM-91ioTinKwnL" target="_blank" class="hover:underline hover:text-brand-accent transition duration-200">phantomi3</a>
+                        </p>
+                    </div>
+
+                    <!-- 5. Лучший модератор года - ДОБАВЛЕНА ССЫЛКА -->
+                    <div class="p-6 bg-brand-light border border-white/20 rounded-xl shadow-md hover:shadow-white/20 transition duration-300 text-center">
+                        <div class="flex justify-center mb-4">
+                            <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white/20">
+                                <img 
+                                    src="https://iili.io/fqZuc3g.png" 
+                                    alt="Победитель Лучший модератор года" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/96x96/1e293b/06b6d4?text=abastv'" 
+                                />
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold uppercase text-gray-400 mb-2 tracking-widest">Сообщество</p>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2">Лучший модератор года</h3>
+                        <p class="text-xl text-gray-200 mt-4 break-words">
+                            <a href="https://www.twitch.tv/airxxer_42" target="_blank" class="hover:underline hover:text-brand-accent transition duration-200">abastv</a>
+                        </p>
+                    </div>
+
+                    <!-- 6. Коллаба года - ДОБАВЛЕНЫ НЕСКОЛЬКО ССЫЛОК -->
+                    <div class="p-6 bg-brand-light border border-white/20 rounded-xl shadow-md hover:shadow-white/20 transition duration-300 text-center">
+                        <div class="flex justify-center mb-4">
+                            <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white/20">
+                                <img 
+                                    src="https://i.pixsafe.online/album?album=ncRbg&file=photo_2025-07-02_19-20-10.jpg" 
+                                    alt="Победитель Коллаба года" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/96x96/1e293b/06b6d4?text=Коллаба'" 
+                                />
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold uppercase text-gray-400 mb-2 tracking-widest">Событие</p>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2">Коллаба года</h3>
+                        <!-- Используем div для организации списка ссылок -->
+                        <div class="text-base text-gray-200 mt-4 flex flex-col items-center space-y-1">
+                            <a href="https://www.twitch.tv/crun4chthebest" target="_blank" class="hover:underline hover:text-brand-accent transition duration-200">Crun4ch</a>
+                            <a href="https://www.twitch.tv/gafatman_" target="_blank" class="hover:underline hover:text-brand-accent transition duration-200">gafatman_</a>
+                            <a href="https://www.twitch.tv/ravay3" target="_blank" class="hover:underline hover:text-brand-accent transition duration-200">RAVAY3</a>
+                            <span class="text-sm text-gray-400">ivanzolo2004, Ростик</span>
+                        </div>
+                    </div>
+
+                    <!-- 7. Трек года - ДОБАВЛЕНА ССЫЛКА -->
+                    <div class="p-6 bg-brand-light border border-white/20 rounded-xl shadow-md hover:shadow-white/20 transition duration-300 text-center">
+                        <div class="flex justify-center mb-4">
+                            <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white/20">
+                                <img 
+                                    src="https://i.pixsafe.online/album?album=ujCOA&file=300x300.jpg" 
+                                    alt="Победитель Трек года" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/96x96/1e293b/06b6d4?text=Трек'" 
+                                />
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold uppercase text-gray-400 mb-2 tracking-widest">Творчество</p>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2">Трек года</h3>
+                        <p class="text-xl text-gray-200 mt-4 break-words">
+                            <a href="https://music.yandex.ru/track/141542014?utm_source=web&utm_medium=copy_link" target="_blank" class="hover:underline hover:text-brand-accent transition duration-200">CRUN4CH WAS KILLED gafatman, RAVAY3</a>
+                        </p>
+                    </div>
+
+                    <!-- 8. Проект года - ДОБАВЛЕНА ССЫЛКА -->
+                    <div class="p-6 bg-brand-light border border-white/20 rounded-xl shadow-md hover:shadow-white/20 transition duration-300 text-center">
+                        <div class="flex justify-center mb-4">
+                            <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white/20">
+                                <img 
+                                    src="https://i.pixsafe.online/album?album=GONqV&file=ChatGPT_Image_9_авг_2025_г_%2C_00_03_17_no_bg_preview_carve_photos%20%282%29.png" 
+                                    alt="Победитель Проект года" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/96x96/1e293b/06b6d4?text=Проект'" 
+                                />
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold uppercase text-gray-400 mb-2 tracking-widest">Событие</p>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2">Проект года</h3>
+                        <p class="text-xl text-gray-200 mt-4 break-words">
+                            <a href="https://t.me/NE_CHIPS" target="_blank" class="hover:underline hover:text-brand-accent transition duration-200">НЕ ЧИПС</a>
+                        </p>
+                    </div>
+                    
+                    <!-- 9. Фейл года - ДОБАВЛЕНА ССЫЛКА -->
+                    <div class="p-6 bg-brand-light border border-white/20 rounded-xl shadow-md hover:shadow-white/20 transition duration-300 text-center">
+                        <div class="flex justify-center mb-4">
+                            <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white/20">
+                                <img 
+                                    src="https://i.pixsafe.online/album?album=ZHNtf&file=ПРЕВЬЮ%20С%20ПЛЯЖА%20КРАНЧ%20%282%29.png" 
+                                    alt="Победитель Фейл года" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/96x96/1e293b/06b6d4?text=Фейл'" 
+                                />
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold uppercase text-gray-400 mb-2 tracking-widest">Момент года</p>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2">Фейл года</h3>
+                        <p class="text-xl text-gray-200 mt-4 break-words">
+                            <a href="https://www.twitch.tv/crun4chthebest" target="_blank" class="hover:underline hover:text-brand-accent transition duration-200">Crun4ch поездка в Абхазию</a>
+                        </p>
+                    </div>
+
+                    <!-- 10. Фрик года - ДОБАВЛЕНА ССЫЛКА -->
+                    <div class="p-6 bg-brand-light border border-white/20 rounded-xl shadow-md hover:shadow-white/20 transition duration-300 text-center">
+                        <div class="flex justify-center mb-4">
+                            <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white/20">
+                                <img 
+                                    src="https://i.pixsafe.online/album?album=LMaZz&file=видни.png" 
+                                    alt="Победитель Фрик года" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/96x96/1e293b/06b6d4?text=Vidni_'" 
+                                />
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold uppercase text-gray-400 mb-2 tracking-widest">Персона</p>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2">Фрик года</h3>
+                        <p class="text-xl text-gray-200 mt-4 break-words">
+                            <a href="https://www.twitch.tv/vidni_" target="_blank" class="hover:underline hover:text-brand-accent transition duration-200">Vidni_</a>
+                        </p>
+                    </div>
+
+                    <!-- 11. Рейдж года - ДОБАВЛЕНЫ НЕСКОЛЬКО ССЫЛОК -->
+                    <div class="p-6 bg-brand-light border border-white/20 rounded-xl shadow-md hover:shadow-white/20 transition duration-300 text-center">
+                        <div class="flex justify-center mb-4">
+                            <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white/20">
+                                <img 
+                                    src="https://i.pixsafe.online/album?album=jiHFr&file=гена.png" 
+                                    alt="Победитель Рейдж года" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/96x96/1e293b/06b6d4?text=gafatman_'" 
+                                />
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold uppercase text-gray-400 mb-2 tracking-widest">Момент года</p>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2">Рейдж года</h3>
+                        <!-- Используем div для организации списка ссылок -->
+                        <div class="text-xl text-gray-200 mt-4 flex flex-col items-center space-y-1">
+                            <a href="https://www.twitch.tv/gafatman_" target="_blank" class="hover:underline hover:text-brand-accent transition duration-200">gafatman_ (Twitch)</a>
+                            <a href="https://youtu.be/WFE6__ZXUFw" target="_blank" class="hover:underline hover:text-brand-accent transition duration-200 text-base">Клип момента (YouTube)</a>
+                        </div>
+                    </div>
+
+                    <!-- 12. Киберспортсмен года - ДОБАВЛЕНА ССЫЛКА -->
+                    <div class="p-6 bg-brand-light border border-white/20 rounded-xl shadow-md hover:shadow-white/20 transition duration-300 text-center">
+                        <div class="flex justify-center mb-4">
+                            <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white/20">
+                                <img 
+                                    src="https://i.pixsafe.online/album?album=LYZhE&file=кранч.png" 
+                                    alt="Победитель Киберспортсмен года" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/96x96/1e293b/06b6d4?text=Crun4ch'" 
+                                />
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold uppercase text-gray-400 mb-2 tracking-widest">Спорт</p>
+                        <h3 class="text-2xl font-bold font-heading text-white mb-2">Киберспортсмен года</h3>
+                        <p class="text-xl text-gray-200 mt-4 break-words">
+                            <a href="https://www.twitch.tv/crun4chthebest" target="_blank" class="hover:underline hover:text-brand-accent transition duration-200">Crun4ch</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Блок для мобильных устройств (чтобы было больше пустого места) -->
+                <div class="lg:hidden h-10"></div>
+            </div>
+        </section>
+        <!-- КОНЕЦ СЕКЦИИ ПОБЕДИТЕЛИ 2025 -->
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-brand-dark/80 border-t border-brand-light py-8">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-lg font-heading font-semibold text-white">ЧИПС ГОДА 2025</p>
+                    <p class="text-sm text-gray-400">© 2025. Все права на чипсы защищены.</p>
+                </div>
+                <div class="flex space-x-4 text-white">
+                    <!-- Кнопка Telegram -->
+                    <a href="https://t.me/NE_CHIPS" target="_blank" class="w-10 h-10 border border-white/20 flex items-center justify-center rounded-full hover:border-brand-accent hover:text-brand-accent hover:shadow-[0_0_10px_#06b6d4] transition-all">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('open-menu');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Glitch Effect Random Trigger
+        const glitchText = document.querySelector('.glitch-text');
+        
+        setInterval(() => {
+            if(Math.random() > 0.9) {
+                // Remove, force reflow, and restore animation to trigger a random glitch cycle
+                glitchText.style.animation = 'none';
+                void glitchText.offsetWidth; // trigger reflow
+                glitchText.style.animation = null; 
+            }
+        }, 3000); // Check every 3 seconds for a random glitch effect
+    </script>
+</body>
+</html>
